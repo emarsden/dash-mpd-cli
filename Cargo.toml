@@ -15,7 +15,7 @@ publish = true
 
 [dependencies]
 dash-mpd = { version = "0.21.0", default-features = false, features = ["compression", "http2", "http3"] }
-tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros"] }
 tracing = { version = "0.1.44", features = ["attributes"] }
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "time", "json", "fmt", "std"] }
 time = { version = "0.3.55", features = ["local-offset"] }
@@ -35,9 +35,9 @@ decrypt-cookies = { version = "0.11.2", optional = true }
 
 [dev-dependencies]
 dash-mpd-core = "0.1.0"
-rustls = { version = "0.23.46", features = ["aws_lc_rs"] }
+rustls = { version = "0.23.49", features = ["aws_lc_rs"] }
 rustls-pki-types = "1.15.1"
-tokio = { version = "1.54.1", features = ["rt-multi-thread", "time", "macros"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "time", "macros"] }
 tokio-rustls = "0.26.6"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt", "time", "std"] }
 test-log = { version = "0.2.21", features = ["trace"] }
