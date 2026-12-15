@@ -70,18 +70,18 @@ async fn test_bearer_auth() -> Result<()> {
         let adapt = AdaptationSet {
             id: Some("1".to_string()),
             contentType: Some("video".to_string()),
-            representations: vec!(rep),
+            representations: vec![rep],
             ..Default::default()
         };
         let period = Period {
             id: Some("1".to_string()),
             duration: Some(Duration::new(5, 0)),
-            adaptations: vec!(adapt.clone()),
+            adaptations: vec![adapt.clone()],
             ..Default::default()
         };
         let mpd = MPD {
             mpdtype: Some("static".to_string()),
-            periods: vec!(period),
+            periods: vec![period],
             ..Default::default()
         };
         let xml = quick_xml::se::to_string(&mpd).unwrap();

@@ -72,24 +72,24 @@ async fn test_add_root_cert() -> Result<(), anyhow::Error> {
         width: Some(1920),
         height: Some(800),
         bandwidth: Some(1980081),
-        BaseURL: vec!(base),
+        BaseURL: vec![base],
         ..Default::default()
     };
     let adapt = AdaptationSet {
         id: Some("1".to_string()),
         contentType: Some("video".to_string()),
-        representations: vec!(rep),
+        representations: vec![rep],
         ..Default::default()
     };
     let period = Period {
         id: Some("1".to_string()),
         duration: Some(Duration::new(5, 0)),
-        adaptations: vec!(adapt),
+        adaptations: vec![adapt],
         ..Default::default()
     };
     let mpd = MPD {
         mpdtype: Some("static".to_string()),
-        periods: vec!(period),
+        periods: vec![period],
         ..Default::default()
     };
     let xml = quick_xml::se::to_string(&mpd)
