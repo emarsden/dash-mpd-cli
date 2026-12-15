@@ -120,7 +120,8 @@ async fn test_add_client_identity() -> Result<(), anyhow::Error> {
         ([(header::CONTENT_TYPE, "text/plain")], format!("{}", state.counter.load(Ordering::Relaxed)))
     }
 
-    rustls::crypto::aws_lc_rs::default_provider().install_default().unwrap();
+    let crypto_provider = rustls::crypto::aws_lc_rs::default_provider();
+    let _ = crypto_provider.clone().install_default();
     let app = Router::new()
         .route("/mpd", get(|| async { ([(header::CONTENT_TYPE, "application/dash+xml")], xml) }))
         .route("/init.mp4", get(send_mp4))
@@ -132,7 +133,8 @@ async fn test_add_client_identity() -> Result<(), anyhow::Error> {
     for maybe_cert in CertificateDer::pem_reader_iter(&mut BufReader::new(root_cert)) {
         client_auth_roots.add(maybe_cert.unwrap()).unwrap();
     }
-    let client_verifier = WebPkiClientVerifier::builder(client_auth_roots.into())
+    let client_verifier = WebPkiClientVerifier::builder_with_provider(
+        client_auth_roots.into(), crypto_provider.clone().into())
         .build()
         .unwrap();
     /* this convenience method doesn't allow us to specify client verifier
@@ -154,7 +156,9 @@ async fn test_add_client_identity() -> Result<(), anyhow::Error> {
     }
     keys.reverse();
     let key = keys.pop().expect("no private key");
-    let mut config = ServerConfig::builder()
+    let mut config = ServerConfig::builder_with_provider(crypto_provider.into())
+        .with_safe_default_protocol_versions()
+        .expect("no safe protocol versions")
         .with_client_cert_verifier(client_verifier)
         .with_single_cert(certificates, key)
         .expect("bad server certificate/key");
