@@ -12,6 +12,11 @@ test:
     cargo test --jobs 1
 
 
+[env("RUSTFLAGS", "--cfg reqwest_unstable")]
+check:
+    cargo check
+
+
 grcov:
   @echo 'Running tests for coverage with grcov'
   rm -rf ${CARGO_TARGET_DIR}/coverage
