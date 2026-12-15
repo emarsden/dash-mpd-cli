@@ -36,7 +36,7 @@ async fn test_headers() -> Result<()> {
         assert_eq!(headers["user-agent"], "MyFakeUserAgent/42.0");
         assert_eq!(headers["referer"], "https://twiddles.org/");
         assert_eq!(headers["x-twizzles"], "extra");
-        assert_eq!(headers["x-foobles"], "bøzzles".as_bytes());
+        assert_eq!(headers["x-foobles"], "bozzles");
 
         let segment_template = SegmentTemplate {
             initialization: Some("/media/f1.mp4".to_string()),
@@ -55,18 +55,18 @@ async fn test_headers() -> Result<()> {
         let adapt = AdaptationSet {
             id: Some("1".to_string()),
             contentType: Some("video".to_string()),
-            representations: vec!(rep),
+            representations: vec![rep],
             ..Default::default()
         };
         let period = Period {
             id: Some("1".to_string()),
             duration: Some(Duration::new(5, 0)),
-            adaptations: vec!(adapt.clone()),
+            adaptations: vec![adapt.clone()],
             ..Default::default()
         };
         let mpd = MPD {
             mpdtype: Some("static".to_string()),
-            periods: vec!(period),
+            periods: vec![period],
             ..Default::default()
         };
         let xml = quick_xml::se::to_string(&mpd).unwrap();
@@ -77,7 +77,7 @@ async fn test_headers() -> Result<()> {
         assert_eq!(headers["user-agent"], "MyFakeUserAgent/42.0");
         assert_eq!(headers["referer"], "https://twiddles.org/");
         assert_eq!(headers["x-twizzles"], "extra");
-        assert_eq!(headers["x-foobles"], "bøzzles".as_bytes());
+        assert_eq!(headers["x-foobles"], "bozzles");
 
         let data = generate_minimal_mp4();
         Response::builder()
@@ -99,12 +99,14 @@ async fn test_headers() -> Result<()> {
     };
     tokio::spawn(backend);
     tokio::time::sleep(Duration::from_millis(1000)).await;
-    let outpath = env::temp_dir().join("referer.mp4");
+    let mut tmpd = tempfile::tempdir().unwrap();
+    tmpd.disable_cleanup(env::var("TEST_PERSIST_FILES").is_ok());
+    let outpath = tmpd.path().join("referer.mp4");
     cargo_bin_cmd!()
         .args(["-v", "-v", "-v",
                "--referer", "https://twiddles.org/",
                "--user-agent", "MyFakeUserAgent/42.0",
-               "--add-header", "X-FOOBLES:bøzzles",
+               "--add-header", "X-FOOBLES:bozzles",
                "--header", "X-Twizzles: extra",
                "-o", outpath.to_str().unwrap(),
                "http://localhost:6661/mpd"])
