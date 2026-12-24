@@ -57,7 +57,7 @@ jobs:
 
       - name: Push container image
         id: push-to-registry
-        uses: redhat-actions/push-to-registry@v3.0.0
+        uses: redhat-actions/push-to-registry@v3.0.1
         with:
           image: dash-mpd-cli
           tags: latest
